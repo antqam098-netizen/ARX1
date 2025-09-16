@@ -1,0 +1,19 @@
+workflows:
+  android-build:
+    name: Build Android APK
+    environment:
+      vars:
+        GRADLE_OPTS: "-Xmx1536m"
+    scripts:
+      - name: Build Debug APK
+        script: |
+          echo "Trying to use Gradle wrapper if present..."
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug
+          else
+            echo "Gradle wrapper not found, trying system gradle..."
+            gradle assembleDebug
+          fi
+    artifacts:
+      - app/build/outputs/**/*.apk

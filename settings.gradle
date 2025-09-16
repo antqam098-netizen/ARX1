@@ -1,0 +1,2 @@
+rootProject.name = "WebAppOffline"
+include ':app'
